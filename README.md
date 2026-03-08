@@ -1,6 +1,6 @@
 # SecureOps Compass
 
-SecureOps Compass is a GitHub-ready **security posture assessment toolkit** with both a **Python CLI** and a **Streamlit GUI**.
+SecureOps Compass is an open source **security posture assessment toolkit** with both a **Python CLI** and a **Streamlit GUI**.
 
 It is designed for security consulting, architecture reviews, and transformation engagements where you need to explain a client's current state, identify gaps, and produce practical remediation guidance aligned to the **NIST Cybersecurity Framework (CSF)**.
 
