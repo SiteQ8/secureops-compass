@@ -1,0 +1,44 @@
+organization:
+  name: Example Corp
+  industry: Financial Services
+
+network:
+  segmented: true
+  east_west_controls: true
+  admin_plane_isolated: false
+  zero_trust_maturity: developing
+
+identity:
+  central_idp: true
+  providers:
+    - Active Directory
+    - Google Cloud Identity
+    - Salesforce
+  mfa_for_admins: true
+  quarterly_access_reviews: false
+  break_glass_protected: false
+
+pam:
+  jit_access: false
+  password_vault: true
+  session_recording: false
+  separate_admin_accounts: true
+
+unix:
+  ssh_root_login_disabled: true
+  password_auth_disabled: true
+  edr_installed: true
+  patch_sla_days: 45
+  sudo_logging: false
+
+devsecops:
+  sast: true
+  secret_scanning: true
+  iac_scanning: false
+  dependency_scanning: true
+  exceptions_tracked: false
+
+governance:
+  risk_register: true
+  incident_tabletop_last_12_months: false
+  nist_csf_adopted: true

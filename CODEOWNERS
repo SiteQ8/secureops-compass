@@ -1,0 +1,11 @@
+# Code ownership for SecureOps Compass.
+# To require Code Owner review, enable branch protection in GitHub and turn on
+# “Require review from Code Owners” for the protected branch.
+
+* @SiteQ8
+/.github/ @SiteQ8
+/secureops_compass/ @SiteQ8
+/tests/ @SiteQ8
+/assets/ @SiteQ8
+/examples/ @SiteQ8
+/README.md @SiteQ8

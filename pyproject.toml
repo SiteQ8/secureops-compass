@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secureops-compass"
+version = "0.2.0"
+description = "Security posture assessment CLI and Streamlit GUI for Zero Trust, segmentation, IAM/PAM, Unix hardening, DevSecOps, and NIST CSF reporting"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  {name = "Ali AlEnezi", email = "Site@hotmail.com"}
+]
+dependencies = [
+  "PyYAML>=6.0"
+]
+keywords = ["security", "zero-trust", "pam", "nist", "devsecops", "hardening", "streamlit"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/SiteQ8/secureops-compass"
+Repository = "https://github.com/SiteQ8/secureops-compass"
+Issues = "https://github.com/SiteQ8/secureops-compass/issues"
+
+[project.scripts]
+secureops-compass = "secureops_compass.cli:main"
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "bandit>=1.7.8",
+  "pip-audit>=2.7.3"
+]
+gui = [
+  "streamlit>=1.35",
+  "pandas>=2.2"
+]
+all = [
+  "pytest>=8.0",
+  "bandit>=1.7.8",
+  "pip-audit>=2.7.3",
+  "streamlit>=1.35",
+  "pandas>=2.2"
+]
+
+[tool.setuptools]
+packages = ["secureops_compass"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
