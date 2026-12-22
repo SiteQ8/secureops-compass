@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Security vulnerability reporting
+  - name: Report a vulnerability in private
     url: mailto:Site@hotmail.com
-    about: Report vulnerabilities privately using the process in SECURITY.md
+    about: Write to this address instead of opening an issue

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "secureops-compass"
 version = "0.2.0"
-description = "Security posture assessment CLI and Streamlit GUI for Zero Trust, segmentation, IAM/PAM, Unix hardening, DevSecOps, and NIST CSF reporting"
+description = "Scores how an organisation is protected from the answers in a YAML file, and says what to fix, by NIST CSF 2.0"
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
@@ -14,7 +14,7 @@ authors = [
 dependencies = [
   "PyYAML>=6.0"
 ]
-keywords = ["security", "zero-trust", "pam", "nist", "devsecops", "hardening", "streamlit"]
+keywords = ["security", "assessment", "zero-trust", "pam", "nist-csf", "devsecops", "hardening"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3 :: Only",
@@ -38,15 +38,13 @@ dev = [
   "pip-audit>=2.7.3"
 ]
 gui = [
-  "streamlit>=1.35",
-  "pandas>=2.2"
+  "streamlit>=1.35"
 ]
 all = [
   "pytest>=8.0",
   "bandit>=1.7.8",
   "pip-audit>=2.7.3",
-  "streamlit>=1.35",
-  "pandas>=2.2"
+  "streamlit>=1.35"
 ]
 
 [tool.setuptools]

@@ -1,16 +1,8 @@
 # Contributing
 
-Thanks for your interest in contributing to SecureOps Compass.
+A correction to a question, its points or its NIST CSF outcome is as welcome as code. If you disagree with one, open an issue and say why.
 
-## Ways to contribute
-
-- Improve the assessment rules and scoring logic
-- Add control families or cloud-specific checks
-- Improve the Streamlit GUI and report quality
-- Expand test coverage
-- Improve examples and documentation
-
-## Development setup
+## Set up
 
 ```bash
 python -m venv .venv
@@ -18,16 +10,11 @@ source .venv/bin/activate
 pip install -e .[all]
 ```
 
-## Branch and commit guidance
+## Add or change a question
 
-- Create a feature branch from `main`
-- Keep pull requests focused and easy to review
-- Write clear commit messages
-- Update tests and documentation when behavior changes
+Each question is one entry in `secureops_compass/rules.py`: where the answer is in the inventory, the question, the gap, its severity and points, why it matters, what to do, and the outcome of NIST CSF 2.0. Add it to the table in the README and to `examples/sample_inventory.yml` as well. The tests check that the README lists every question.
 
-## Before submitting a pull request
-
-Run these locally:
+## Before you open a pull request
 
 ```bash
 pytest
@@ -35,23 +22,6 @@ bandit -r secureops_compass -x tests
 pip-audit
 ```
 
-## Pull request expectations
+Keep it to one change, and say what it fixes. Do not attach a real inventory or a real report.
 
-Please include:
-
-- a short problem statement
-- the proposed solution
-- screenshots for GUI changes when relevant
-- notes on backward compatibility
-- updated documentation or examples when needed
-
-## Coding expectations
-
-- Prefer clear, readable Python over clever abstractions
-- Keep rules small and easy to extend
-- Preserve deterministic scoring behavior where possible
-- Avoid introducing unnecessary external dependencies
-
-## Reporting security issues
-
-Please do **not** open public GitHub issues for suspected vulnerabilities. Follow the instructions in [SECURITY.md](SECURITY.md).
+Report a vulnerability in private, as [SECURITY.md](SECURITY.md) describes, and not in an issue.

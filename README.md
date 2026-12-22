@@ -1,186 +1,160 @@
+<!-- logo -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
+    <img src="about/logo.svg" height="84" alt="SecureOps Compass">
+  </picture>
+</p>
+<!-- /logo -->
+
 # SecureOps Compass
 
-SecureOps Compass is an open source **security posture assessment toolkit** with both a **Python CLI** and a **Streamlit GUI**.
+SecureOps Compass scores how an organisation is protected from 26 answers in a YAML file, and says what to fix first. It covers the network, identity, privileged access, Unix servers, software delivery and governance, and ties every gap to an outcome of NIST CSF 2.0. It is made for a first review of a client or a department, and for measuring the same place again six months later.
 
-It is designed for security consulting, architecture reviews, and transformation engagements where you need to explain a client's current state, identify gaps, and produce practical remediation guidance aligned to the **NIST Cybersecurity Framework (CSF)**.
+![The report for the sample organisation: 85 of 100, the score of each area, and the gaps with the worst first](assets/report.png)
 
-![GUI overview](assets/screenshots/gui-overview.png)
+## Run it
 
-## What it covers
-
-- **Enterprise networking and segmentation** — flat network detection, east-west controls, admin-plane isolation, and Zero Trust maturity
-- **Identity and federation** — central IdP strategy, MFA for admins, access reviews, break-glass protections, B2B/B2C identity considerations
-- **Privileged Access Management** — JIT access, password vaulting, session recording, separate admin identities
-- **Unix hardening** — SSH root login policy, password-auth hardening, EDR deployment, patch cadence, sudo logging
-- **DevSecOps and GRC** — SAST, secret scanning, dependency scanning, IaC scanning, exception tracking, governance practices
-- **NIST CSF mapping** — each finding includes an associated CSF function/category reference
-
-## Why this project is useful
-
-Security transformation work often needs two things at the same time:
-
-1. **A simple technical assessment tool** that can be repeated across clients or environments.
-2. **A stakeholder-friendly interface** that explains what is being measured and why it matters.
-
-SecureOps Compass gives you both:
-
-- a CLI for automation and repeatable scoring
-- a GUI for demos, workshops, and executive walkthroughs
-- Markdown and JSON output for reporting
-- a clean repository structure suitable for GitHub portfolio use
-
-## Screenshots
-
-### GUI overview
-
-![SecureOps Compass GUI overview](assets/screenshots/gui-overview.png)
-
-### Assessment results view
-
-![SecureOps Compass results](assets/screenshots/gui-results.png)
-
-### CLI report output
-
-![SecureOps Compass CLI report](assets/screenshots/cli-report.png)
-
-## Quick start
-
-### Install the CLI
+It needs Python 3.10 or later.
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/SiteQ8/secureops-compass.git
+cd secureops-compass
 pip install -e .
+secureops-compass assess examples/sample_inventory.yml --format html --output report.html
 ```
 
-### Run a CLI assessment
+The sample is a made up company. It scores 85 of 100, with 10 gaps.
 
-```bash
-python -m secureops_compass.cli assess examples/sample_inventory.yml --format markdown --output report.md
-```
+| Command | What it does |
+|---|---|
+| `secureops-compass assess file.yml` | Writes the report as Markdown to the screen |
+| `--format html` | One page with its own style, to send or to print |
+| `--format json` | The same result for another program |
+| `--output report.html` | Writes to a file |
+| `secureops-compass questions` | Lists the questions and their names in the inventory |
 
-### Print JSON to stdout
-
-```bash
-python -m secureops_compass.cli assess examples/sample_inventory.yml --format json
-```
-
-### Run the GUI
+### In the browser
 
 ```bash
 pip install -e .[gui]
 streamlit run streamlit_app.py
 ```
 
-## Example inventory
+Open an inventory or change the sample, press Assess, and save the report as HTML, Markdown or JSON. It runs on your own machine.
+
+## The inventory
+
+Copy [`examples/sample_inventory.yml`](examples/sample_inventory.yml) and answer for your organisation. Most answers are `true` or `false`:
 
 ```yaml
 organization:
   name: Example Corp
   industry: Financial Services
 
-network:
-  segmented: true
-  east_west_controls: true
-  admin_plane_isolated: false
-  zero_trust_maturity: developing
-
 identity:
   central_idp: true
   providers:
     - Active Directory
     - Google Cloud Identity
-    - Salesforce
   mfa_for_admins: true
   quarterly_access_reviews: false
   break_glass_protected: false
 
-pam:
-  jit_access: false
-  password_vault: true
-  session_recording: false
-  separate_admin_accounts: true
-
 unix:
-  ssh_root_login_disabled: true
-  password_auth_disabled: true
-  edr_installed: true
   patch_sla_days: 45
-  sudo_logging: false
-
-devsecops:
-  sast: true
-  secret_scanning: true
-  iac_scanning: false
-  dependency_scanning: true
-  exceptions_tracked: false
-
-governance:
-  risk_register: true
-  incident_tabletop_last_12_months: false
-  nist_csf_adopted: true
 ```
 
-## Sample output
+These are all the questions, with the points a gap costs and the outcome of NIST CSF 2.0 it belongs to:
 
-The assessment returns:
+| Name in the inventory | Question | Points | CSF |
+|---|---|---|---|
+| `network.segmented` | Are users, servers and critical systems on separate segments? | 18 | PR.IR-01 |
+| `network.east_west_controls` | Is traffic between internal systems filtered? | 14 | PR.IR-01 |
+| `network.admin_plane_isolated` | Are management interfaces on a network of their own? | 10 | PR.IR-01 |
+| `network.zero_trust_maturity` | How far has zero trust gone? None, ad hoc, initial and unknown count as a gap. | 8 | PR.IR-01 |
+| `identity.mfa_for_admins` | Does every administrator sign in with a second factor? | 20 | PR.AA-03 |
+| `identity.central_idp` | Do applications sign people in through one identity provider? | 15 | PR.AA-01 |
+| `identity.providers` | Which identity providers are in use? A list. | 6 | ID.AM-02 |
+| `identity.quarterly_access_reviews` | Is access reviewed every quarter? | 10 | PR.AA-05 |
+| `identity.break_glass_protected` | Are the emergency accounts in a vault, with an alert when one is used? | 12 | PR.AA-01 |
+| `pam.jit_access` | Are administrator rights given for a limited time? | 14 | PR.AA-05 |
+| `pam.password_vault` | Are privileged passwords kept in a vault? | 18 | PR.AA-01 |
+| `pam.session_recording` | Are privileged sessions recorded? | 8 | DE.CM-03 |
+| `pam.separate_admin_accounts` | Do administrators have a separate account for administration? | 12 | PR.AA-05 |
+| `unix.ssh_root_login_disabled` | Is root login over SSH switched off? | 12 | PR.AA-05 |
+| `unix.password_auth_disabled` | Does SSH refuse passwords? | 10 | PR.AA-03 |
+| `unix.edr_installed` | Do the Unix servers have EDR, or something that sees the same? | 14 | DE.CM-09 |
+| `unix.patch_sla_days` | Within how many days are updates installed? More than 30 counts as a gap. | 8 | PR.PS-02 |
+| `unix.sudo_logging` | Is the use of sudo logged? | 7 | PR.PS-04 |
+| `devsecops.sast` | Is source code scanned in the pipeline? | 8 | PR.PS-06 |
+| `devsecops.secret_scanning` | Are commits scanned for secrets? | 12 | PR.PS-06 |
+| `devsecops.iac_scanning` | Are infrastructure files scanned before they are applied? | 9 | PR.PS-01 |
+| `devsecops.dependency_scanning` | Are libraries checked for known vulnerabilities? | 9 | ID.RA-01 |
+| `devsecops.exceptions_tracked` | Are security exceptions recorded, with an end date? | 7 | ID.RA-07 |
+| `governance.risk_register` | Is there a risk register that is kept up to date? | 8 | GV.RM-06 |
+| `governance.incident_tabletop_last_12_months` | Was there an incident exercise in the last 12 months? | 5 | ID.IM-02 |
+| `governance.nist_csf_adopted` | Is NIST CSF the common framework for controls and reports? | 5 | GV.RM-05 |
 
-- overall posture score
-- domain-level scores
-- findings grouped by domain
-- severity, rationale, and recommendations
-- NIST CSF mappings for each finding
+## How the score works
 
-## Repository governance files included
+Each area starts at 100 and loses the points of its gaps: 18 or 20 for a critical one, 12 to 18 for a high one, 6 to 10 for a medium one and 5 for a low one. The overall score is the average of the six areas. A question without an answer counts as a gap. The points of an area do not add up to 100, so with every gap open the score is 54 and not 0. The points are in [`rules.py`](secureops_compass/rules.py), one entry for each question, and you can change them to suit your organisation.
 
-This repository includes the standard project-health files expected on mature GitHub repositories:
+## Limits
 
-- `README.md`
-- `LICENSE`
-- `CHANGELOG.md`
-- `CODEOWNERS`
-- `CODE_OF_CONDUCT.md`
-- `CONTRIBUTING.md`
-- `SUPPORT.md`
-- `SECURITY.md`
-- `.github/dependabot.yml`
-- `.github/workflows/ci.yml`
-- `.github/workflows/security.yml`
-- `.github/ISSUE_TEMPLATE/`
-- `.github/PULL_REQUEST_TEMPLATE.md`
-- `.gitignore`
+It scans nothing and checks no evidence: the score is as true as the answers. The 26 questions make a first review, not an audit, and the points are a judgement that helps you compare one visit with the next. Do not compare two organisations by them. An inventory describes where an organisation is weak, so keep it, and the reports, out of public repositories.
 
-## Development
-
-Install all local dependencies:
+## Work on the code
 
 ```bash
-pip install -e .[all]
-```
-
-Run tests:
-
-```bash
+pip install -e .[dev]
 pytest
-```
-
-Run local security checks:
-
-```bash
 bandit -r secureops_compass -x tests
 pip-audit
 ```
 
-## Branch protection note
+How to propose a change is in [CONTRIBUTING.md](CONTRIBUTING.md), and how to report a vulnerability in private is in [SECURITY.md](SECURITY.md).
 
-`CODEOWNERS` designates ownership, but GitHub only **enforces required reviewer approval** when branch protection rules are enabled for your default branch. For a production repo, enable “Require review from Code Owners” in GitHub branch protection.
+<!-- about -->
+## The author and the book
+
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+
+SecureOps Compass is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+
+Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When two people read one question in two ways, it is not clear enough. It is written again here, and so is the paragraph behind it in the chapter. It adds:
+
+- Every gap beside its outcome in NIST CSF 2.0, a worked example of tying an assessment to a framework (chapter 4, Laws, Regulations, and Standards)
+- A way to turn 26 answers into a score that compares one visit with the next, and what that score cannot say (chapter 5, Principles of Security Engineering and Risk)
+- The four questions on privileged access and the weight of each, from the vault to the separate account (chapter 6, Identity, Access and National Digital Identity)
+- Four questions that show what the operations team can really see on a server: EDR, the sudo log, recorded sessions, and an alert when an emergency account signs in (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+
+<br clear="both">
+
+<div dir="rtl">
+
+## عن الأداة والكتاب
+
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+
+أداة تقيم حماية المؤسسة من 26 سؤالا عن الشبكة والهوية والصلاحيات الحساسة وخوادم يونكس وتطوير البرمجيات والحوكمة، فتعطي كل مجال درجة وترتب الفجوات من الأشد إلى الأخف مع علاج كل منها.
+
+أعدها [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+
+تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+
+إذا فهم شخصان سؤالا واحدا على وجهين فصياغته غير واضحة، فيكتب من جديد في الأداة وتراجع معه الفقرة التي يقوم عليها في الفصل.
+
+- طريقة تحول 26 جوابا إلى درجة يقارن بها التقييم بالذي يليه، وما الذي لا تقوله هذه الدرجة (الفصل 3، إدارة المخاطر)
+- كل فجوة مع ما يقابلها من مخرجات الإطار NIST CSF 2.0، مثال كامل على الربط بين التقييم والإطار (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- أسئلة الصلاحيات الحساسة الأربعة ووزن كل منها، من خزنة كلمات المرور إلى الحساب المنفصل للإدارة (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
+- أربعة أسئلة تبين ما يراه فريق المراقبة فعلا على الخوادم، من برنامج EDR وسجل sudo وتسجيل الجلسات إلى التنبيه عند استخدام حساب الطوارئ (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+
+<br clear="both">
+
+</div>
+<!-- /about -->
 
 ## License
 
-This project uses the **MIT License**, which is appropriate for an open-source portfolio project and allows reuse with attribution.
-
-## Author
-
-**Ali AlEnezi**  
-Email: Site@hotmail.com  
-GitHub: SiteQ8
+MIT. See [LICENSE](LICENSE).

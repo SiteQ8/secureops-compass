@@ -1,42 +1,24 @@
-name: Bug report
-description: Report a reproducible defect or incorrect behavior
+name: Fault
+description: Something does not work, or gives a wrong result
 labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: |
-        Thanks for filing a bug report. Please include enough detail to reproduce the problem.
-  - type: input
-    id: summary
-    attributes:
-      label: Summary
-      placeholder: Briefly describe the bug
-    validations:
-      required: true
+      value: Leave out anything that describes a real organisation. The sample inventory is enough to show most faults.
   - type: textarea
     id: steps
     attributes:
-      label: Steps to reproduce
-      placeholder: |
-        1. Run ...
-        2. Upload ...
-        3. Observe ...
+      label: What did you do?
+      placeholder: The command, and the part of the inventory that matters
     validations:
       required: true
   - type: textarea
-    id: expected
+    id: result
     attributes:
-      label: Expected behavior
+      label: What happened, and what did you expect?
     validations:
       required: true
-  - type: textarea
-    id: actual
-    attributes:
-      label: Actual behavior
-    validations:
-      required: true
-  - type: textarea
+  - type: input
     id: environment
     attributes:
-      label: Environment
-      placeholder: OS, Python version, install method, command used
+      label: Python version and operating system
