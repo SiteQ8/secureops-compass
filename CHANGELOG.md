@@ -10,6 +10,7 @@
 - In the browser, the result stays on the page after a report is saved
 - The questions, reasons and advice are written again in plain words
 - The drawings that stood in for screenshots are gone
+- A page that shows the gaps as holes in an umbrella, each as large as its points, and ten seconds of the tool at work
 
 ## 0.2.0, 8 March 2026
 

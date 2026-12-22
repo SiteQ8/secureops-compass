@@ -1,17 +1,14 @@
-<!-- logo -->
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="about/logo-dark.svg">
-    <img src="about/logo.svg" height="84" alt="SecureOps Compass">
-  </picture>
-</p>
-<!-- /logo -->
+# <img src="about/mark.svg" width="36" height="36" alt="" align="center"> SecureOps Compass
 
-# SecureOps Compass
+<!-- film -->
+![Ten seconds of SecureOps Compass: the answers that are false, one command, and the report with the worst gap on top](about/flow.gif)
 
-SecureOps Compass scores how an organisation is protected from 26 answers in a YAML file, and says what to fix first. It covers the network, identity, privileged access, Unix servers, software delivery and governance, and ties every gap to an outcome of NIST CSF 2.0. It is made for a first review of a client or a department, and for measuring the same place again six months later.
+Twenty-six questions that end with what to fix first.
 
-![The report for the sample organisation: 85 of 100, the score of each area, and the gaps with the worst first](assets/report.png)
+**[How it works](https://github.3li.info/secureops-compass/)** | [بالعربية](#بالعربية)
+<!-- /film -->
+
+The questions are about the network, identity, privileged access, Unix servers, software delivery and governance. You answer them in a YAML file, and every gap comes back with its reason, what to do about it and the outcome of NIST CSF 2.0 it belongs to. It is made for a first review of a client or a department, and for measuring the same place again six months later.
 
 ## Run it
 
@@ -24,7 +21,7 @@ pip install -e .
 secureops-compass assess examples/sample_inventory.yml --format html --output report.html
 ```
 
-The sample is a made up company. It scores 85 of 100, with 10 gaps.
+The sample is a made-up company. It scores 85 of 100, with 10 gaps.
 
 | Command | What it does |
 |---|---|
@@ -116,39 +113,31 @@ pip-audit
 How to propose a change is in [CONTRIBUTING.md](CONTRIBUTING.md), and how to report a vulnerability in private is in [SECURITY.md](SECURITY.md).
 
 <!-- about -->
-## The author and the book
+## In my textbook
 
-<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="360" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
+<a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-SecureOps Compass is by [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait who leads security architecture at one of the largest financial institutions in the country and chairs cybersecurity risk committees in the financial sector in Kuwait and the Arabian Gulf.
+The four questions on privileged access are a section of Chapter 6 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/),: why administrative accounts live in a vault, are released for one task and have their sessions recorded, and the three questions that regulators here ask about them.
 
-Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When two people read one question in two ways, it is not clear enough. It is written again here, and so is the paragraph behind it in the chapter. It adds:
-
-- Every gap beside its outcome in NIST CSF 2.0, a worked example of tying an assessment to a framework (chapter 4, Laws, Regulations, and Standards)
-- A way to turn 26 answers into a score that compares one visit with the next, and the limits of that score (chapter 5, Principles of Security Engineering and Risk)
-- The four questions on privileged access and the weight of each, from the vault to the separate account (chapter 6, Identity, Access and National Digital Identity)
-- Four questions that show what the operations team can really see on a server: EDR, the sudo log, recorded sessions, and an alert when an emergency account signs in (chapter 19, Security Operations, Threat Intelligence and Incident Response)
+SecureOps Compass is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 
 <br clear="both">
 
 <div dir="rtl">
 
-## عن الأداة والكتاب
+## بالعربية
 
-<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="360" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
+<!-- film-ar -->
+ستة وعشرون سؤالا تعرف في آخرها ما تصلحه أولا.
 
-أداة تقيم حماية المؤسسة من 26 سؤالا عن الشبكة والهوية والصلاحيات الحساسة وخوادم يونكس وتطوير البرمجيات والحوكمة، فتعطي كل مجال درجة وترتب الفجوات من الأشد إلى الأخف مع علاج كل منها.
+**[شرحها](https://github.3li.info/secureops-compass/ar/)**
+<!-- /film-ar -->
 
-الأداة من إعداد [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات يقود هندسة الأمن في إحدى كبرى المؤسسات المالية في الكويت، ويرأس لجانا لمخاطر الأمن السيبراني في القطاع المالي في الكويت والخليج العربي.
+<a href="https://gulfcyber.3li.info/"><img src="about/books-ar.webp" width="280" align="left" alt="الكتابان واقفان جنبا إلى جنب، المرجع العربي في الأمام والكتاب الإنجليزي خلفه"></a>
 
-تستخدم معلومات الأداة في تحديث كتابه [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/).
+أسئلة الصلاحيات الحساسة الأربعة باب من فصل الهوية في كتابي [«المرجع الخليجي الشامل في الأمن السيبراني»](https://gulfcyber.3li.info/)، ففيه لماذا تحفظ هذه الحسابات في خزنة وتمنح صلاحياتها عند الحاجة فقط وتسجل جلساتها، ولماذا هي أول ما يبحث عنه المهاجم.
 
-إذا فهم شخصان سؤالا واحدا على وجهين فصياغته غير واضحة، فيكتب من جديد في الأداة وتراجع معه الفقرة التي يقوم عليها في الفصل.
-
-- طريقة تحول 26 جوابا إلى درجة يقارن بها التقييم بالذي يليه، مع حدود هذه الدرجة (الفصل 3، إدارة المخاطر)
-- كل فجوة وما يقابلها من مخرجات إطار NIST CSF 2.0، مثالا كاملا على الربط بين التقييم والإطار (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
-- أسئلة الصلاحيات الحساسة الأربعة ووزن كل منها، من خزنة كلمات المرور إلى الحساب المنفصل للإدارة (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
-- أربعة أسئلة تبين ما يراه فريق المراقبة فعلا على الخوادم، من برنامج EDR وسجل sudo وتسجيل الجلسات إلى التنبيه عند استخدام حساب الطوارئ (الفصل 14، مراقبة الأمن والعمليات الأمنية)
+&rlm;SecureOps Compass من عمل [علي العنزي](https://3li.info)، وهو مهندس وقيادي في أمن المعلومات في الكويت، و[هذه بقية أدواتي](https://github.3li.info/ar/).
 
 <br clear="both">
 
