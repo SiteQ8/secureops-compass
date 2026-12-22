@@ -125,7 +125,7 @@ SecureOps Compass is by [Ali AlEnezi](https://3li.info), a senior security archi
 Its information is used to update his textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). When two people read one question in two ways, it is not clear enough. It is written again here, and so is the paragraph behind it in the chapter. It adds:
 
 - Every gap beside its outcome in NIST CSF 2.0, a worked example of tying an assessment to a framework (chapter 4, Laws, Regulations, and Standards)
-- A way to turn 26 answers into a score that compares one visit with the next, and what that score cannot say (chapter 5, Principles of Security Engineering and Risk)
+- A way to turn 26 answers into a score that compares one visit with the next, and the limits of that score (chapter 5, Principles of Security Engineering and Risk)
 - The four questions on privileged access and the weight of each, from the vault to the separate account (chapter 6, Identity, Access and National Digital Identity)
 - Four questions that show what the operations team can really see on a server: EDR, the sudo log, recorded sessions, and an alert when an emergency account signs in (chapter 19, Security Operations, Threat Intelligence and Incident Response)
 
@@ -145,8 +145,8 @@ Its information is used to update his textbook, [Cybersecurity in the Gulf](http
 
 إذا فهم شخصان سؤالا واحدا على وجهين فصياغته غير واضحة، فيكتب من جديد في الأداة وتراجع معه الفقرة التي يقوم عليها في الفصل.
 
-- طريقة تحول 26 جوابا إلى درجة يقارن بها التقييم بالذي يليه، وما الذي لا تقوله هذه الدرجة (الفصل 3، إدارة المخاطر)
-- كل فجوة مع ما يقابلها من مخرجات الإطار NIST CSF 2.0، مثال كامل على الربط بين التقييم والإطار (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
+- طريقة تحول 26 جوابا إلى درجة يقارن بها التقييم بالذي يليه، مع حدود هذه الدرجة (الفصل 3، إدارة المخاطر)
+- كل فجوة وما يقابلها من مخرجات إطار NIST CSF 2.0، مثالا كاملا على الربط بين التقييم والإطار (الفصل 4، الحوكمة والسياسات والأطر والامتثال)
 - أسئلة الصلاحيات الحساسة الأربعة ووزن كل منها، من خزنة كلمات المرور إلى الحساب المنفصل للإدارة (الفصل 6، الهوية والمصادقة وإدارة الصلاحيات)
 - أربعة أسئلة تبين ما يراه فريق المراقبة فعلا على الخوادم، من برنامج EDR وسجل sudo وتسجيل الجلسات إلى التنبيه عند استخدام حساب الطوارئ (الفصل 14، مراقبة الأمن والعمليات الأمنية)
 
