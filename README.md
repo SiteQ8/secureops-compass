@@ -1,7 +1,7 @@
 # <img src="about/mark.svg" width="36" height="36" alt="" align="center"> SecureOps Compass
 
 <!-- film -->
-![Ten seconds of SecureOps Compass: the answers that are false, one command, and the report with the worst gap on top](about/flow.gif)
+![Ten seconds of SecureOps Compass: the answers that are false, one command, and the report with the gap that costs most on top](about/flow.gif)
 
 Twenty-six questions that end with what to fix first.
 
@@ -117,7 +117,7 @@ How to propose a change is in [CONTRIBUTING.md](CONTRIBUTING.md), and how to rep
 
 <a href="https://cyberingulf.3li.info/"><img src="about/books-en.webp" width="280" align="right" alt="The two books standing side by side, the English textbook in front and the Arabic reference behind it"></a>
 
-The four questions on privileged access are a section of Chapter 6 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/),: why administrative accounts live in a vault, are released for one task and have their sessions recorded, and the three questions that regulators here ask about them.
+The four questions on privileged access are a section of Chapter 6 of my textbook, [Cybersecurity in the Gulf](https://cyberingulf.3li.info/). It explains why administrative accounts live in a vault, are released for one task and have their sessions recorded, and it has the three questions that regulators here ask about them.
 
 SecureOps Compass is the work of [Ali AlEnezi](https://3li.info), a senior security architect in Kuwait. [My other tools](https://github.3li.info/)
 

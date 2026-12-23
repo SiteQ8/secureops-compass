@@ -53,8 +53,8 @@ def render_markdown(result: dict[str, Any]) -> str:
 
 
 STYLE = """
-:root { --ink: #1f2a23; --soft: #5a675f; --line: #dbe1dc; --paper: #ffffff; --ground: #f3f5f2; --base: #36453b; --bar: #d9691e;
-  --critical: #9f1d1d; --high: #a8480c; --medium: #7a5a00; --low: #45604f; }
+:root { --ink: #10161c; --soft: #47535f; --line: #d7dde3; --paper: #ffffff; --ground: #eef2f5; --base: #2a3540; --bar: #46617a;
+  --critical: #a8241b; --high: #994500; --medium: #80580d; --low: #46617a; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 16px/1.6 "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif; }
 main { width: min(940px, 100% - 32px); margin: 32px auto; padding: clamp(24px, 6vw, 56px); background: var(--paper); border: 1px solid var(--line); }
